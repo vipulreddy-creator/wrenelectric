@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#202526">
+    <meta name="robots" content="noindex, nofollow">
+    <title>WREN Electric | Administration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <main id="admin-login" class="login-shell" hidden>
+      <a class="admin-wordmark login-wordmark" href="/" aria-label="WREN Electric home">
+        <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>WREN <small>electric mobility</small></span>
+      </a>
+      <section class="login-panel" aria-labelledby="login-heading">
+        <p class="overline">PRIVATE ADMINISTRATION</p>
+        <h1 id="login-heading">Sign in</h1>
+        <p class="login-intro">Use your authorized WREN administrator account.</p>
+        <p id="login-notice" class="notice" role="status" hidden></p>
+        <form id="login-form">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" autocomplete="username" required maxlength="120">
+          <label for="login-password">Password</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            maxlength="1024"
+          >
+          <p id="login-error" class="form-message" role="alert" hidden></p>
+          <button class="button button-primary" type="submit">
+            <span>Continue</span><span aria-hidden="true">↗</span>
+          </button>
+        </form>
+      </section>
+      <p class="login-footnote">Authorized access only · WREN Electric</p>
+    </main>
+
+    <div id="admin-app" class="admin-layout" hidden>
+      <aside id="admin-sidebar" class="sidebar" aria-label="Administration navigation">
+        <a class="admin-wordmark sidebar-wordmark" href="/" aria-label="WREN Electric home">
+          <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>WREN <small>electric mobility</small></span>
+        </a>
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav class="side-nav" aria-label="Dashboard">
+          <button class="nav-item is-active" type="button" data-view="overview">
+            <span class="nav-icon" aria-hidden="true">◫</span> Overview
+          </button>
+          <button class="nav-item" type="button" data-view="waitlist">
+            <span class="nav-icon" aria-hidden="true">↗</span> Waitlist
+            <span class="nav-count" id="waitlist-nav-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="vehicle">
+            <span class="nav-icon" aria-hidden="true">⌁</span> Vehicle enquiries
+          </button>
+          <button class="nav-item" type="button" data-view="shock">
+            <span class="nav-icon" aria-hidden="true">⌁</span> Shock absorber enquiries
+          </button>
+          <button class="nav-item" type="button" data-view="partnerships">
+            <span class="nav-icon" aria-hidden="true">＋</span> Partnerships
+          </button>
+          <button class="nav-item" type="button" data-view="general">
+            <span class="nav-icon" aria-hidden="true">·</span> General enquiries
+          </button>
+          <button class="nav-item" type="button" data-view="emails">
+            <span class="nav-icon" aria-hidden="true">✉</span> Email notifications
+          </button>
+          <button class="nav-item" type="button" data-view="export">
+            <span class="nav-icon" aria-hidden="true">↓</span> Export
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <p class="sidebar-label">ACCOUNT</p>
+          <button class="nav-item" type="button" data-view="account">
+            <span class="nav-icon" aria-hidden="true">◉</span> Account
+          </button>
+          <button class="nav-item nav-logout" id="logout-button" type="button">
+            <span class="nav-icon" aria-hidden="true">↪</span> Logout
+          </button>
+          <p class="sidebar-version">WREN ELECTRIC <span>ADMIN · 6D</span></p>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button
+            id="sidebar-toggle"
+            class="sidebar-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="admin-sidebar"
+            aria-label="Open navigation"
+          >
+            <span></span><span></span>
+          </button>
+          <span class="topbar-context">ADMINISTRATION <span>/</span> <b id="breadcrumb">OVERVIEW</b></span>
+          <span class="admin-identity"><i aria-hidden="true"></i><span id="admin-username">Administrator</span></span>
+        </header>
+
+        <main id="main-content" class="main-content">
+          <section id="overview-view" class="view-section" aria-labelledby="page-title">
+            <div class="page-heading">
+              <div>
+                <p class="overline">WREN ELECTRIC · PRIVATE</p>
+                <h1 id="page-title">Overview</h1>
+                <p class="page-description">A clear view of registrations and product enquiries.</p>
+              </div>
+              <p class="updated-at" id="updated-at"></p>
+            </div>
+            <div class="stats-grid" id="stats-grid" aria-live="polite"></div>
+            <div class="overview-grid">
+              <section class="panel chart-panel" aria-labelledby="trend-heading">
+                <div class="panel-heading">
+                  <div><p class="overline">ACTIVITY</p><h2 id="trend-heading">Registration trends</h2></div>
+                  <span class="chart-legend"><i></i> Waitlist <i></i> Enquiries</span>
+                </div>
+                <div id="trend-chart" class="trend-chart" role="img" aria-label="Monthly waitlist and enquiry totals"></div>
+              </section>
+              <section class="panel interest-panel" aria-labelledby="interest-heading">
+                <div class="panel-heading">
+                  <div><p class="overline">WAITLIST</p><h2 id="interest-heading">Product interest</h2></div>
+                </div>
+                <div id="product-chart" class="product-chart" role="img" aria-label="Waitlist registrations by product"></div>
+              </section>
+            </div>
+          </section>
+
+          <section id="records-view" class="view-section" aria-labelledby="records-title" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="overline">LEAD MANAGEMENT</p>
+                <h1 id="records-title">Waitlist</h1>
+                <p class="page-description" id="records-description"></p>
+              </div>
+              <button class="button button-outline" id="section-export" type="button">Export CSV <span aria-hidden="true">↓</span></button>
+            </div>
+            <form id="filters-form" class="filters-panel">
+              <label class="search-field">
+                <span>Search records</span>
+                <input id="filter-search" type="search" name="q" placeholder="Name, email or reference" maxlength="120">
+              </label>
+              <label>
+                <span>Product</span>
+                <select id="filter-product" name="product">
+                  <option value="">All products</option>
+                  <option value="vehicle">Wren Electric Vehicle</option>
+                  <option value="shock_absorber">Regenerative Shock Absorber</option>
+                  <option value="both">Both products</option>
+                </select>
+              </label>
+              <label id="category-filter-wrap" hidden>
+                <span>Category</span>
+                <select id="filter-category" name="category">
+                  <option value="">All categories</option>
+                  <option value="electric_vehicle">Electric vehicle</option>
+                  <option value="regenerative_shock_absorber">Shock absorber</option>
+                  <option value="business_partnership">Business partnership</option>
+                  <option value="manufacturer_collaboration">Manufacturer collaboration</option>
+                  <option value="research_development">Research &amp; development</option>
+                  <option value="dealership_distribution">Dealership &amp; distribution</option>
+                  <option value="general">General enquiry</option>
+                </select>
+              </label>
+              <label>
+                <span>Status</span>
+                <select id="filter-status" name="status">
+                  <option value="">All statuses</option>
+                </select>
+              </label>
+              <label>
+                <span>From</span>
+                <input id="filter-from" name="date_from" type="date">
+              </label>
+              <label>
+                <span>To</span>
+                <input id="filter-to" name="date_to" type="date">
+              </label>
+              <button class="button button-primary filter-submit" type="submit">Apply filters</button>
+            </form>
+            <p id="records-message" class="inline-message" role="status" aria-live="polite"></p>
+            <div class="table-panel">
+              <div class="table-summary"><span id="table-summary">Loading records…</span><label>Rows <select id="page-size" aria-label="Rows per page"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></label></div>
+              <div class="table-scroll">
+                <table class="records-table">
+                  <thead id="records-head"></thead>
+                  <tbody id="records-body"></tbody>
+                </table>
+              </div>
+              <div class="pagination">
+                <span id="page-summary"></span>
+                <div><button id="previous-page" class="button button-outline" type="button">Previous</button><button id="next-page" class="button button-outline" type="button">Next</button></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="email-view" class="view-section" aria-labelledby="email-title" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="overline">COMMUNICATIONS</p>
+                <h1 id="email-title">Email notifications</h1>
+                <p class="page-description">Transactional confirmations and team alerts. Local test captures are not delivered.</p>
+              </div>
+              <button id="email-refresh" class="button button-outline" type="button">Refresh</button>
+            </div>
+            <p id="email-events-message" class="inline-message" role="status" aria-live="polite"></p>
+            <div class="table-panel">
+              <div class="table-summary"><span id="email-events-summary">Loading notifications…</span></div>
+              <div class="table-scroll">
+                <table id="email-events-table" class="records-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Email type</th>
+                      <th scope="col">Related reference</th>
+                      <th scope="col">Recipient</th>
+                      <th scope="col">Created</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Retries</th>
+                      <th scope="col">Latest attempt</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="email-events-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="export-view" class="view-section" aria-labelledby="export-title" hidden>
+            <div class="page-heading">
+              <div><p class="overline">SECURE DATA EXPORT</p><h1 id="export-title">Export records</h1><p class="page-description">CSV files are available only to your authenticated administrator session.</p></div>
+            </div>
+            <p id="export-message" class="inline-message" role="status" aria-live="polite"></p>
+            <div class="export-grid">
+              <article class="panel export-panel"><p class="overline">REGISTRATIONS</p><h2>Waitlist records</h2><p>All registrations with their product, consent and follow-up state.</p><button class="button button-primary export-action" data-export="waitlist" type="button">Download CSV <span aria-hidden="true">↓</span></button></article>
+              <article class="panel export-panel"><p class="overline">PRODUCT LEADS</p><h2>Electric vehicle</h2><p>Registrations expressing interest in the vehicle.</p><button class="button button-primary export-action" data-export="vehicle" type="button">Download CSV <span aria-hidden="true">↓</span></button></article>
+              <article class="panel export-panel"><p class="overline">PRODUCT LEADS</p><h2>Shock absorber</h2><p>Registrations expressing interest in the regenerative shock absorber.</p><button class="button button-primary export-action" data-export="shock_absorber" type="button">Download CSV <span aria-hidden="true">↓</span></button></article>
+              <article class="panel export-panel"><p class="overline">ENQUIRIES</p><h2>All product enquiries</h2><p>Customer-submitted enquiry details and current status.</p><button class="button button-primary export-action" data-export="enquiries" type="button">Download CSV <span aria-hidden="true">↓</span></button></article>
+              <article class="panel export-panel"><p class="overline">COMMERCIAL INTEREST</p><h2>Partnerships</h2><p>Partnership, collaboration, R&amp;D and dealership enquiries.</p><button class="button button-primary export-action" data-export="partnerships" type="button">Download CSV <span aria-hidden="true">↓</span></button></article>
+              <article class="panel export-panel"><p class="overline">CURRENT VIEW</p><h2>Filtered records</h2><p>Export the active filters from the current waitlist or enquiry section.</p><button id="filtered-export" class="button button-outline" type="button">Export current filters <span aria-hidden="true">↓</span></button></article>
+            </div>
+          </section>
+
+          <section id="account-view" class="view-section" aria-labelledby="account-title" hidden>
+            <div class="page-heading"><div><p class="overline">PRIVATE ADMINISTRATION</p><h1 id="account-title">Account</h1><p class="page-description">Session information for the signed-in administrator.</p></div></div>
+            <section class="panel account-panel">
+              <div><span>Administrator</span><strong id="account-name"></strong></div>
+              <div><span>Session expires</span><strong id="account-expiry"></strong></div>
+              <div><span>Security</span><strong>Protected session · CSRF verification enabled</strong></div>
+              <button id="account-logout" class="button button-outline" type="button">Logout <span aria-hidden="true">↗</span></button>
+            </section>
+          </section>
+        </main>
+      </div>
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+    </div>
+
+    <dialog id="record-dialog" class="record-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <div><p class="overline">RECORD DETAILS</p><h2 id="dialog-title"></h2></div>
+        <button id="dialog-close" class="icon-button" type="button" aria-label="Close details">×</button>
+      </div>
+      <div id="dialog-fields" class="detail-fields"></div>
+      <section class="note-history"><h3>Internal notes</h3><div id="dialog-notes"></div></section>
+      <form id="record-update-form" class="update-form">
+        <label for="record-status">Update status</label>
+        <select id="record-status" name="status"></select>
+        <label for="record-note">Add internal note <span>(optional)</span></label>
+        <textarea id="record-note" name="note" rows="3" maxlength="2000" placeholder="Visible to administrators only"></textarea>
+        <p id="dialog-message" class="form-message" role="status" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">Save changes <span aria-hidden="true">↗</span></button>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#202526">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Product updates | WREN Electric</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Avenir Next", Avenir, sans-serif;
+        color: #f3f1eb;
+        background: #151819;
+      }
+      * { box-sizing: border-box; }
+      body { min-width: 320px; min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 22px; }
+      main { width: min(100%, 540px); padding: clamp(24px, 7vw, 48px); border: 1px solid #414846; background: #202526; }
+      .wordmark { margin: 0 0 42px; font-size: 15px; font-weight: 800; letter-spacing: .16em; }
+      .wordmark span { color: #c8f36b; }
+      .eyebrow { color: #c8f36b; font: 11px ui-monospace, monospace; letter-spacing: .14em; }
+      h1 { margin: 12px 0; font-size: clamp(28px, 7vw, 40px); font-weight: 500; }
+      p { color: #c5cac4; line-height: 1.7; }
+      button { min-height: 48px; margin-top: 16px; padding: 0 20px; border: 0; background: #c8f36b; color: #202526; font: inherit; font-weight: 700; cursor: pointer; }
+      button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      button:disabled { opacity: .65; cursor: wait; }
+      [role="status"] { min-height: 24px; }
+      a { color: #c8f36b; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="wordmark">WREN <span>ELECTRIC</span></p>
+      <p class="eyebrow">PRODUCT UPDATES</p>
+      <h1>Manage your preference</h1>
+      <p>Confirm below to stop optional WREN product updates. This will not affect essential messages about a request you submitted.</p>
+      <form id="unsubscribe-form">
+        <button type="submit">Unsubscribe from updates</button>
+      </form>
+      <p id="unsubscribe-message" role="status" aria-live="polite"></p>
+      <a href="/">Return to WREN Electric</a>
+    </main>
+    <script>
+      const form = document.querySelector("#unsubscribe-form");
+      const button = form.querySelector("button");
+      const message = document.querySelector("#unsubscribe-message");
+      const params = new URLSearchParams(location.search);
+      const record = params.get("record") || "";
+      const token = params.get("token") || "";
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        message.textContent = "Saving your preference…";
+        try {
+          const response = await fetch("/api/unsubscribe", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ record, token }),
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.message || "Could not save this preference.");
+          form.hidden = true;
+          message.textContent = result.message;
+        } catch (error) {
+          message.textContent = error.message;
+          button.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

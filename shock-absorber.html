@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#202526">
+    <meta
+      name="description"
+      content="An engineering introduction to regenerative suspension and Wren's regenerative shock absorber."
+    >
+    <meta property="og:title" content="Regenerative Shock Absorber — WREN Electric">
+    <meta
+      property="og:description"
+      content="Explore the general principle behind regenerative suspension and the information currently available about Wren's product."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WREN Electric">
+    <title>Regenerative Shock Absorber — WREN Electric</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="product-page shock-product-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header is-scrolled" id="top">
+      <a class="brand" href="index.html" aria-label="WREN Electric home">
+        <span class="brand-name">WREN<span>electric mobility</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation"
+      >
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html#vehicle-overview">Vehicle</a>
+        <a href="index.html#technology">Engineering</a>
+        <a href="#product-story" aria-current="location">Shock Absorber</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="#product-enquiry">Enquiry</a>
+        <a class="nav-cta" href="index.html#waitlist">Join the Waitlist <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="shock-product-hero" aria-labelledby="product-title">
+        <div class="shock-hero-copy">
+          <p class="section-kicker"><span>WREN ENGINEERING / PRODUCT 02</span><span>A SEPARATE PRODUCT</span></p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> REGENERATIVE SUSPENSION</p>
+          <h1 id="product-title">Energy in<br>every <em>movement.</em></h1>
+          <p class="shock-hero-lead">Explore Wren's approach to regenerative suspension technology.</p>
+          <a class="button button-lime" href="index.html#waitlist">Join the Waitlist <span aria-hidden="true">↗</span></a>
+          <a class="shock-inline-link" href="#product-enquiry">Enquire about this product <span aria-hidden="true">↗</span></a>
+          <a class="shock-inline-link" href="#product-story">Explore the principle <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="shock-hero-visual">
+          <svg class="shock-hero-drawing" viewBox="0 0 720 640" role="img" aria-labelledby="hero-drawing-title hero-drawing-desc">
+            <title id="hero-drawing-title">Conceptual illustration of a suspension damper</title>
+            <desc id="hero-drawing-desc">An abstract spring and damper drawing used to explain regenerative suspension. It is not a depiction of Wren's product or its internal construction.</desc>
+            <defs>
+              <linearGradient id="shock-metal" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#f9f8f3"></stop>
+                <stop offset="0.48" stop-color="#a9adaa"></stop>
+                <stop offset="1" stop-color="#737b7b"></stop>
+              </linearGradient>
+              <linearGradient id="shock-tube" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#303839"></stop>
+                <stop offset="0.52" stop-color="#657070"></stop>
+                <stop offset="1" stop-color="#252b2c"></stop>
+              </linearGradient>
+              <filter id="shock-shadow" x="-50%" y="-30%" width="200%" height="180%">
+                <feGaussianBlur stdDeviation="18"></feGaussianBlur>
+              </filter>
+            </defs>
+            <ellipse cx="362" cy="554" rx="168" ry="25" fill="#202526" opacity=".12" filter="url(#shock-shadow)"></ellipse>
+            <g class="shock-hero-unit">
+              <path d="M350 102v50" stroke="#303839" stroke-width="23" stroke-linecap="round"></path>
+              <path d="M350 105v53" stroke="url(#shock-metal)" stroke-width="11" stroke-linecap="round"></path>
+              <path d="M310 155h80l20 18v19h-120v-19z" fill="#303839"></path>
+              <path d="M306 188h88l-8 252h-72z" fill="url(#shock-tube)"></path>
+              <path d="M327 207h45v198h-45z" fill="url(#shock-metal)" opacity=".48"></path>
+              <path d="M350 435v74" stroke="#303839" stroke-width="24" stroke-linecap="round"></path>
+              <path d="M350 433v76" stroke="url(#shock-metal)" stroke-width="11" stroke-linecap="round"></path>
+              <path d="M291 205h118l-12 16H303zM292 396h116l12 17H280z" fill="#202526"></path>
+              <path
+                d="M284 214h132l-26 17 26 17-26 17 26 17-26 17 26 17-26 17 26 17-26 17 26 17H284l26-17-26-17 26-17-26-17 26-17-26-17 26-17-26-17 26-17-26-17z"
+                fill="none"
+                stroke="#a8ca68"
+                stroke-width="8"
+                stroke-linejoin="round"
+              ></path>
+              <path d="M308 510h84v18h-84z" fill="#303839"></path>
+              <path d="M328 528h44v30h-44z" rx="6" fill="#202526"></path>
+              <path d="M300 559h100v18H300z" rx="8" fill="#303839"></path>
+            </g>
+            <path d="M157 254h94" stroke="#596161" stroke-width="1"></path>
+            <circle cx="157" cy="254" r="3" fill="#8eaa59"></circle>
+            <text x="80" y="244" fill="#596161" font-family="monospace" font-size="11" letter-spacing="2">SPRING</text>
+            <path d="M410 351h142" stroke="#596161" stroke-width="1"></path>
+            <circle cx="410" cy="351" r="3" fill="#8eaa59"></circle>
+            <text x="560" y="345" fill="#596161" font-family="monospace" font-size="11" letter-spacing="2">DAMPER</text>
+            <text x="360" y="610" fill="#596161" font-family="monospace" font-size="10" letter-spacing="2" text-anchor="middle">CONCEPTUAL ENGINEERING ILLUSTRATION</text>
+          </svg>
+          <figcaption>CONCEPTUAL ILLUSTRATION · NOT A WREN PRODUCT RENDER · PRODUCT DETAILS UNCONFIRMED</figcaption>
+        </figure>
+      </section>
+
+      <section class="shock-intro section-shell" id="product-story" aria-labelledby="product-story-title">
+        <div class="section-kicker"><span>01 / PRODUCT OVERVIEW</span><span>GENERAL PRINCIPLE / PRODUCT DETAILS UNCONFIRMED</span></div>
+        <div class="shock-intro-grid">
+          <h2 id="product-story-title">Suspension responds<br><em>to the road.</em></h2>
+          <div>
+            <p>A vehicle's suspension moves as its wheels respond to uneven surfaces. Conventional damping controls that motion by dissipating mechanical energy, primarily as heat.</p>
+            <p>Regenerative suspension is designed to recover a portion of that mechanical energy. The amount depends on the specific mechanism and operating conditions.</p>
+            <p class="product-boundary">Those are general engineering principles. Wren has not supplied verified details about how its shock absorber works or what it can recover.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shock-interactive section-shell" id="how-it-works" aria-labelledby="interactive-title">
+        <div class="section-kicker"><span>02 / HOW IT WORKS</span><span>EDUCATIONAL MODEL · NOT WREN INTERNALS</span></div>
+        <div class="shock-interactive-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Movement, made visible</p>
+          <h2 id="interactive-title">Compression.<br><em>Rebound. Recovery.</em></h2>
+          <p>This simplified illustration shows the broad sequence of suspension movement. It does not represent Wren's mechanism, layout or measured output.</p>
+        </div>
+        <div class="principle-stage">
+          <div class="principle-visual">
+            <svg class="principle-diagram" data-state="compression" viewBox="0 0 840 520" role="img" aria-labelledby="principle-diagram-title principle-diagram-desc">
+              <title id="principle-diagram-title">Conceptual regenerative suspension motion</title>
+              <desc id="principle-diagram-desc">A conceptual diagram of a vehicle body, suspension spring and wheel. The illustration is generic and does not show Wren's product construction.</desc>
+              <defs>
+                <linearGradient id="diagram-body" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#404849"></stop>
+                  <stop offset="1" stop-color="#202526"></stop>
+                </linearGradient>
+                <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">
+                  <path d="M0 0 8 4 0 8z" fill="#91b94e"></path>
+                </marker>
+              </defs>
+              <path class="diagram-ground" d="M24 424h792" stroke="#a7aaa4" stroke-width="2"></path>
+              <path class="road-disturbance" d="M95 424v-36m-12 24 12-12 12 12" fill="none" stroke="#91b94e" stroke-width="3" marker-end="url(#arrowhead)"></path>
+              <text x="50" y="468" fill="#727b7a" font-family="monospace" font-size="11" letter-spacing="1.5">ROAD INPUT</text>
+              <g class="diagram-mass">
+                <path d="M172 82h410l46 26v74H140v-74z" fill="url(#diagram-body)"></path>
+                <path d="M176 82h406l46 26H140z" fill="#a8ca68"></path>
+                <text x="366" y="137" fill="#f4f3ef" font-family="monospace" font-size="12" letter-spacing="2" text-anchor="middle">VEHICLE BODY</text>
+                <path d="M289 183v42m205-42v42" stroke="#303839" stroke-width="14"></path>
+              </g>
+              <g class="diagram-suspension">
+                <path class="diagram-spring" d="M289 204h205m-205 0 22 13-22 13 22 13-22 13 22 13-22 13 22 13-22 13 22 13-22 13h205m0-117-22 13 22 13-22 13 22 13-22 13 22 13-22 13 22 13-22 13 22 13" fill="none" stroke="#91b94e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M391 195v135" stroke="#5c6666" stroke-width="20" stroke-linecap="round"></path>
+                <path d="M391 197v135" stroke="#d1d4ce" stroke-width="7" stroke-linecap="round"></path>
+                <path d="M355 324h72v16h-72z" rx="5" fill="#303839"></path>
+              </g>
+              <g class="diagram-wheel">
+                <circle cx="391" cy="365" r="63" fill="#202526"></circle>
+                <circle cx="391" cy="365" r="42" fill="#737b7b"></circle>
+                <circle cx="391" cy="365" r="21" fill="#d3d5cf"></circle>
+                <circle cx="391" cy="365" r="7" fill="#303839"></circle>
+              </g>
+              <path class="energy-route" d="M502 254h112v-30h54" fill="none" stroke="#91b94e" stroke-width="3" stroke-dasharray="7 8" marker-end="url(#arrowhead)"></path>
+              <rect x="671" y="194" width="112" height="78" rx="2" fill="none" stroke="#727b7a" stroke-width="2"></rect>
+              <path d="M686 209h81m-81 14h45m-45 14h63" stroke="#a8ca68" stroke-width="3"></path>
+              <text x="727" y="293" fill="#727b7a" font-family="monospace" font-size="9" letter-spacing="1" text-anchor="middle">POSSIBLE ENERGY PATH</text>
+              <text x="205" y="230" fill="#727b7a" font-family="monospace" font-size="10" letter-spacing="1">SPRING / DAMPING</text>
+            </svg>
+            <p class="diagram-disclaimer">Conceptual illustration only. Wren's product architecture is not shown.</p>
+          </div>
+          <div class="principle-control">
+            <div class="movement-tabs" role="group" aria-label="Suspension movement">
+              <button type="button" data-suspension-state="compression" aria-pressed="true">01 <span>Compression</span></button>
+              <button type="button" data-suspension-state="rebound" aria-pressed="false">02 <span>Rebound</span></button>
+              <button type="button" data-suspension-state="recovery" aria-pressed="false">03 <span>Energy path</span></button>
+            </div>
+            <span class="movement-label">GENERAL ENGINEERING PRINCIPLE</span>
+            <h3 class="movement-title">Compression</h3>
+            <p class="movement-copy" aria-live="polite">A road disturbance pushes the wheel and suspension toward the vehicle body. A conventional damper resists the motion and dissipates energy, primarily as heat.</p>
+            <p class="movement-caveat">A regenerative system may be designed to capture part of this motion. Wren's mechanism and performance have not been verified.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shock-cycle section-shell" aria-labelledby="cycle-title">
+        <div class="section-kicker"><span>03 / THE MOVEMENT CYCLE</span><span>A GENERAL EXPLANATION</span></div>
+        <div class="shock-cycle-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A simple sequence</p>
+          <h2 id="cycle-title">Two directions.<br><em>One changing road.</em></h2>
+        </div>
+        <div class="cycle-steps">
+          <article>
+            <span>01 / COMPRESSION</span>
+            <h3>Motion comes in.</h3>
+            <p>As the wheel meets a bump or dip, suspension components move relative to the vehicle body.</p>
+          </article>
+          <article>
+            <span>02 / DAMPING</span>
+            <h3>Movement is controlled.</h3>
+            <p>A conventional damper controls oscillation by dissipating mechanical energy, primarily as heat.</p>
+          </article>
+          <article>
+            <span>03 / REBOUND</span>
+            <h3>The suspension returns.</h3>
+            <p>After compression, stored spring energy moves the suspension back toward its resting position while damping controls the return.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="energy-story section-shell" aria-labelledby="energy-title">
+        <div class="energy-story-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> The regenerative principle</p>
+          <h2 id="energy-title">Recover a part.<br><em>Respect the limits.</em></h2>
+          <p>Regenerative suspension aims to convert some suspension movement into recoverable energy instead of dissipating all of it as heat. The recoverable amount changes with the mechanism, road input, vehicle, tuning and operating conditions.</p>
+          <p class="product-boundary">No recovery percentage, electrical output, efficiency change, range benefit or battery impact has been verified for Wren's product.</p>
+        </div>
+        <div class="energy-visual" aria-label="Illustration of energy conversion as a possibility">
+          <span class="energy-visual-label">GENERAL PRINCIPLE</span>
+          <div class="energy-flow">
+            <span>Suspension<br>movement</span><i aria-hidden="true">→</i><span>Conversion<br>mechanism</span><i aria-hidden="true">→</i><span>Potential<br>energy recovery</span>
+          </div>
+          <p>Illustrative energy path only. Actual systems differ; Wren's method is not yet documented.</p>
+        </div>
+      </section>
+
+      <section class="product-design section-shell" aria-labelledby="design-title">
+        <div class="section-kicker"><span>04 / PRODUCT DESIGN</span><span>WREN DETAILS TO BE ANNOUNCED</span></div>
+        <div class="product-design-layout">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A product in development</p>
+            <h2 id="design-title">The design<br><em>behind the idea.</em></h2>
+          </div>
+          <div class="product-design-copy">
+            <p>Wren identifies a regenerative shock absorber as a distinct engineering product. No approved product photograph, CAD view, internal construction drawing or verified design description was supplied for this page.</p>
+            <p>We will replace this conceptual explanation with Wren's actual device details when approved engineering materials are available.</p>
+            <a class="text-link" href="#specifications">See current product information <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="application-section section-shell" aria-labelledby="applications-title">
+        <div class="section-kicker"><span>05 / POSSIBLE APPLICATIONS</span><span>EXAMPLES FOR DISCUSSION ONLY</span></div>
+        <div class="application-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Explore where it may fit</p>
+          <h2 id="applications-title">Potential contexts.<br><em>Not compatibility claims.</em></h2>
+          <p>Regenerative suspension may be explored across different vehicle and test applications. These examples do not confirm Wren product compatibility, availability or suitability.</p>
+        </div>
+        <div class="application-list">
+          <div><span>01</span><p>Passenger vehicles</p></div>
+          <div><span>02</span><p>Light electric mobility</p></div>
+          <div><span>03</span><p>Commercial or utility platforms</p></div>
+          <div><span>04</span><p>Suspension research and test rigs</p></div>
+        </div>
+      </section>
+
+      <section class="development-section section-shell" aria-labelledby="development-title">
+        <div class="section-kicker"><span>06 / RESEARCH &amp; DEVELOPMENT</span><span>STATUS NOT PROVIDED</span></div>
+        <div class="development-layout">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Where the work stands</p>
+            <h2 id="development-title">Build the evidence<br><em>before the promise.</em></h2>
+          </div>
+          <div class="development-status">
+            <p>Wren's prototype, validation and commercialization status have not been supplied. No development milestone, testing result or patent information is published here.</p>
+            <div><span>PROTOTYPE</span><b>To be announced</b></div>
+            <div><span>TESTING &amp; VALIDATION</span><b>To be announced</b></div>
+            <div><span>COMMERCIALIZATION</span><b>To be announced</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shock-specifications section-shell" id="specifications" aria-labelledby="shock-specs-title">
+        <div class="section-kicker"><span>07 / TECHNICAL INFORMATION</span><span>VERIFIED DETAILS ONLY</span></div>
+        <div class="shock-specs-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Specifications</p>
+            <h2 id="shock-specs-title">Open questions.<br><em>Honest answers.</em></h2>
+          </div>
+          <p>Technical documents or confirmed specifications were not included in the supplied product materials.</p>
+        </div>
+        <div class="shock-spec-list">
+          <div><span>Product architecture</span><b>To be announced</b></div>
+          <div><span>Operating mechanism</span><b>To be announced</b></div>
+          <div><span>Electrical output and recovery</span><b>To be announced</b></div>
+          <div><span>Dimensions, mass and mounting</span><b>To be announced</b></div>
+          <div><span>Compatibility and applications</span><b>To be announced</b></div>
+          <div><span>Prototype, testing and certification</span><b>To be announced</b></div>
+          <div><span>Availability, pricing and service</span><b>To be announced</b></div>
+        </div>
+      </section>
+
+      <section class="enquiry-section section-shell" id="product-enquiry" aria-labelledby="enquiry-title">
+        <div class="section-kicker"><span>08 / PRODUCT ENQUIRY</span><span>BUSINESS &amp; RESEARCH</span></div>
+        <div class="enquiry-layout">
+          <div class="enquiry-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Start a conversation</p>
+            <h2 id="enquiry-title">Bring a question.<br><em>Let's explore it.</em></h2>
+            <p>For automotive manufacturers, engineering teams, researchers and prospective partners. Select an enquiry area and share what you are exploring.</p>
+            <p class="enquiry-status">Your details are used to record and respond to this enquiry. Email replies are not configured.</p>
+          </div>
+          <form
+            class="product-enquiry-form"
+            id="shock-enquiry-form"
+            action="/api/enquiries"
+            method="post"
+            novalidate
+            data-enquiry-form
+            data-default-product="shock_absorber"
+            data-default-category="regenerative_shock_absorber"
+          >
+            <fieldset>
+              <div class="enquiry-field-pair">
+                <label>
+                  <span>Full name</span>
+                  <input name="full_name" type="text" autocomplete="name" minlength="2" maxlength="100" aria-describedby="shock-name-error" required>
+                  <span class="enquiry-field-error" id="shock-name-error"></span>
+                </label>
+                <label>
+                  <span>Email address</span>
+                  <input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="shock-email-error" required>
+                  <span class="enquiry-field-error" id="shock-email-error"></span>
+                </label>
+              </div>
+              <div class="enquiry-field-pair">
+                <label>
+                  <span>Mobile number <small>Optional</small></span>
+                  <input name="mobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" aria-describedby="shock-mobile-error">
+                  <span class="enquiry-field-error" id="shock-mobile-error"></span>
+                </label>
+                <label data-company-field hidden>
+                  <span>Company or organization <small>Optional</small></span>
+                  <input name="company" type="text" autocomplete="organization" maxlength="160" aria-describedby="shock-company-error">
+                  <span class="enquiry-field-error" id="shock-company-error"></span>
+                </label>
+              </div>
+              <div class="enquiry-field-pair">
+                <label>
+                  <span>Product of interest</span>
+                  <select name="product_interest" aria-describedby="shock-product-error" required>
+                    <option value="vehicle">Wren Electric Vehicle</option>
+                    <option value="shock_absorber" selected>Regenerative Shock Absorber</option>
+                    <option value="both">Both products</option>
+                  </select>
+                  <span class="enquiry-field-error" id="shock-product-error"></span>
+                </label>
+                <label>
+                  <span>Enquiry category</span>
+                  <select name="category" aria-describedby="shock-category-error" required>
+                    <option value="electric_vehicle">Electric vehicle enquiry</option>
+                    <option value="regenerative_shock_absorber" selected>Regenerative shock absorber enquiry</option>
+                    <option value="business_partnership">Business partnership</option>
+                    <option value="manufacturer_collaboration">Automotive manufacturer collaboration</option>
+                    <option value="research_development">Research and development</option>
+                    <option value="dealership_distribution">Dealership and distribution interest</option>
+                    <option value="general">General enquiry</option>
+                  </select>
+                  <span class="enquiry-field-error" id="shock-category-error"></span>
+                </label>
+              </div>
+              <label>
+                <span>Message</span>
+                <textarea name="message" rows="4" minlength="2" maxlength="3000" aria-describedby="shock-message-error" required></textarea>
+                <span class="enquiry-field-error" id="shock-message-error"></span>
+              </label>
+              <div class="enquiry-consent">
+                <label for="shock-privacy-consent">
+                  <input id="shock-privacy-consent" name="privacy_consent" type="checkbox" aria-describedby="shock-consent-error" required>
+                  <span>I have read the <a href="privacy-policy.html">Privacy Policy</a> and agree that Wren may store my details to respond to this enquiry.</span>
+                </label>
+                <span class="enquiry-field-error" id="shock-consent-error"></span>
+              </div>
+              <div class="enquiry-honeypot" aria-hidden="true">
+                <label for="shock-website">Leave this field empty</label>
+                <input id="shock-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="enquiry-submit-row">
+                <button class="button button-dark" type="submit">
+                  <span data-enquiry-submit-label>Send enquiry</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <p class="enquiry-status-message" id="shock-enquiry-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              </div>
+              <noscript><p class="enquiry-form-note">Please enable JavaScript to submit this enquiry form.</p></noscript>
+            </fieldset>
+          </form>
+        </div>
+      </section>
+
+      <section class="shock-closing section-shell" aria-labelledby="shock-closing-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> WREN ENGINEERING</p>
+        <h2 id="shock-closing-title">Energy in every<br><em>movement.</em></h2>
+        <p>The principle is established. Wren's product details will follow when confirmed.</p>
+        <a class="button button-lime" href="index.html#waitlist">Join the Waitlist <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <a class="brand brand-footer" href="index.html" aria-label="WREN Electric home">
+        <span class="brand-name">WREN<span>electric mobility</span></span>
+      </a>
+      <p>Two products. One engineering-minded Wren.</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html#vehicle-overview">Vehicle</a>
+        <a href="index.html#technology">Engineering</a>
+        <a href="#product-story">Regenerative Shock Absorber</a>
+        <a href="#product-enquiry">Product Enquiry</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+      <span>© <span id="current-year">2026</span> WREN ELECTRIC</span>
+      <a href="#top" class="footer-top">BACK TO TOP ↑</a>
+    </footer>
+  </body>
+</html>
