@@ -20,3 +20,5 @@
 *.sqlite3-wal
 __pycache__/
 *.py[cod]
+
+dist/
